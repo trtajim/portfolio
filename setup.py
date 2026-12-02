@@ -88,13 +88,11 @@ def update_index_html(config: dict):
     content = re.sub(r'<meta property="og:description" content=".*?"', f'<meta property="og:description" content="{description}"', content)
     content = re.sub(r'<meta property="og:url" content=".*?"', f'<meta property="og:url" content="{site_url}/"', content)
     content = re.sub(r'<meta property="og:site_name" content=".*?"', f'<meta property="og:site_name" content="{short_name} Portfolio"', content)
-    content = re.sub(r'<meta property="og:image" content=".*?"', f'<meta property="og:image" content="{site_url}/og-image.png"', content)
 
     # Twitter
     content = re.sub(r'<meta property="twitter:title" content=".*?"', f'<meta property="twitter:title" content="{title}"', content)
     content = re.sub(r'<meta property="twitter:description" content=".*?"', f'<meta property="twitter:description" content="{description}"', content)
     content = re.sub(r'<meta property="twitter:url" content=".*?"', f'<meta property="twitter:url" content="{site_url}/"', content)
-    content = re.sub(r'<meta property="twitter:image" content=".*?"', f'<meta property="twitter:image" content="{site_url}/og-image.png"', content)
     if twitter:
         content = re.sub(r'<meta name="twitter:creator" content=".*?"', f'<meta name="twitter:creator" content="{twitter}"', content)
 
