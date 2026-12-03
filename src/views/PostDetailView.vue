@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { computed, watchEffect } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router'
 import { marked } from 'marked'
 import { usePortfolioStore } from '@/stores/portfolio'
 import BrutalButton from '@/components/brutal/BrutalButton.vue'
 
 const route = useRoute()
-const router = useRouter()
 const portfolioStore = usePortfolioStore()
 
 const post = computed(() => {
@@ -67,7 +66,7 @@ function getTagColorClass(idx: number) {
 <template>
   <div class="c pt-8 max-sm:pt-4 pb-14">
     <div class="mb-6">
-      <BrutalButton as="button" variant="white" @click="router.back()">
+      <BrutalButton as="router-link" to="/writing" variant="white">
         ← Back
       </BrutalButton>
     </div>
