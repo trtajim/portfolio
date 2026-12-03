@@ -70,7 +70,26 @@ const projectColor = computed<'mint' | 'orange' | 'pink' | 'blue'>(() => {
       </BrutalButton>
     </div>
 
-    <div v-if="!project" class="box p-8 text-center font-mono font-bold">
+    <div v-if="!portfolioStore.isLoaded" class="flex flex-col gap-5" aria-busy="true" aria-label="Loading project">
+      <div class="box p-8 max-sm:p-5 flex flex-col gap-4">
+        <div class="skeleton-line w-28 h-6"></div>
+        <div class="skeleton-line w-3/4 h-11"></div>
+        <div class="skeleton-line w-11/12 h-5"></div>
+        <div class="flex gap-2 mt-1">
+          <div class="skeleton-line w-16 h-6"></div>
+          <div class="skeleton-line w-20 h-6"></div>
+          <div class="skeleton-line w-16 h-6"></div>
+        </div>
+      </div>
+
+      <div class="box p-8 max-sm:p-5 flex flex-col gap-3">
+        <div class="skeleton-line w-full h-4"></div>
+        <div class="skeleton-line w-10/12 h-4"></div>
+        <div class="skeleton-line w-4/5 h-4"></div>
+      </div>
+    </div>
+
+    <div v-else-if="!project" class="box p-8 text-center font-mono font-bold">
       <h2 class="text-2xl mb-2">Project Not Found</h2>
       <p class="opacity-80">The requested project does not exist or may have been unpublished.</p>
     </div>
